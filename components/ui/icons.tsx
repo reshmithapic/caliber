@@ -4,33 +4,6 @@ type IconProps = {
 
 const base = "h-6 w-6";
 
-export function RocketIcon({ className = base }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
-      <path d="M12 2c3 1 5 4 5 8 0 3-1.5 6-5 10-3.5-4-5-7-5-10 0-4 2-7 5-8Z" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="12" cy="9" r="1.6" />
-      <path d="M8 15c-2 .5-3 2-3 5 3 0 4.5-1 5-3M16 15c2 .5 3 2 3 5-3 0-4.5-1-5-3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function CodeIcon({ className = base }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
-      <path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function ShieldIcon({ className = base }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
-      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m9.5 12 2 2 3.5-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export function ClockIcon({ className = base }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className}>
@@ -148,15 +121,6 @@ export function BadgeCheckIcon({ className = base }: IconProps) {
         strokeLinejoin="round"
       />
       <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function SparkleIcon({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M12 2c.6 3.6 1.8 4.8 5.4 5.4-3.6.6-4.8 1.8-5.4 5.4-.6-3.6-1.8-4.8-5.4-5.4C10.2 6.8 11.4 5.6 12 2Z" />
-      <path d="M19 13c.3 1.8.9 2.4 2.7 2.7-1.8.3-2.4.9-2.7 2.7-.3-1.8-.9-2.4-2.7-2.7 1.8-.3 2.4-.9 2.7-2.7Z" />
     </svg>
   );
 }

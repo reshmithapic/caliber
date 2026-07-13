@@ -44,6 +44,9 @@ body {
   .glass-card {
     @apply rounded-3xl border border-brand-border bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand-primary/30 hover:shadow-lg;
   }
+  .glass-static {
+    @apply rounded-3xl border border-brand-border bg-white shadow-sm;
+  }
   .glass-panel {
     @apply rounded-3xl border border-brand-border bg-brand-surface transition-all duration-500;
   }

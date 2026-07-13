@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AnimatedText from "@/components/AnimatedText";
-import CursorSparkles from "@/components/CursorSparkles";
-import Reveal from "@/components/Reveal";
+import AnimatedText from "@/components/ui/AnimatedText";
+import Reveal from "@/components/ui/Reveal";
 import {
   AdjustmentsIcon,
   BadgeCheckIcon,
@@ -13,7 +12,7 @@ import {
   RefreshIcon,
   TrophyIcon,
   UsersIcon,
-} from "@/components/icons";
+} from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   title: "Staffing Contracts | Caliber Tech LLC",
@@ -86,8 +85,6 @@ const WHY_US = [
 export default function StaffingContractsPage() {
   return (
     <>
-      <CursorSparkles />
-
       <section>
         <div className="mx-auto max-w-7xl px-6 pt-32 pb-20 lg:px-8">
           <span className="eyebrow animate-fade-in-up">Staffing Contracts</span>

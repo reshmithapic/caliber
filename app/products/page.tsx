@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import AnimatedText from "@/components/AnimatedText";
-import Reveal from "@/components/Reveal";
+import AnimatedText from "@/components/ui/AnimatedText";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Products | Caliber Tech LLC",
@@ -18,8 +18,8 @@ const PRODUCTS = [
       "Welcome to Caliber Tech LLC, your trusted source for Checkpoint Technologies products. As an approved Checkpoint Technologies authorized reseller, we offer a comprehensive range of cutting-edge solutions to meet your security and network needs.",
       "Ready to elevate your security infrastructure with Checkpoint Technologies? Fill out the form below to request a quote, and one of our representatives will get back to you shortly.",
     ],
-    logo: "/check.jpg",
-    video: "/bgvv.mp4",
+    logo: "/images/check.jpg",
+    video: "/videos/bgvv.mp4",
   },
   {
     name: "Cisco",
@@ -28,8 +28,8 @@ const PRODUCTS = [
       "Welcome to Caliber Tech LLC, your trusted source for Cisco products. As an approved Cisco-authorized reseller, we offer a comprehensive range of cutting-edge solutions to meet your security and network needs.",
       "Ready to elevate your security infrastructure with Cisco? Fill out the form below to request a quote, and one of our representatives will get back to you shortly.",
     ],
-    logo: "/cisco.jpg",
-    video: "/bgv.mp4",
+    logo: "/images/cisco.jpg",
+    video: "/videos/bgvv.mp4",
   },
   {
     name: "Extreme Networks",
@@ -39,8 +39,8 @@ const PRODUCTS = [
       "From cloud-managed networks to secure and scalable infrastructure, our partnership with Extreme Networks enables us to provide cutting-edge technologies designed to optimize your business operations.",
       "Contact us today to learn more about how we can help you enhance your network capabilities with Extreme Networks!",
     ],
-    logo: "/extreme.jpg",
-    video: "/bgvv.mp4",
+    logo: "/images/extreme.jpg",
+    video: "/videos/bgvv.mp4",
   },
   {
     name: "HPE",
@@ -49,8 +49,8 @@ const PRODUCTS = [
       "Welcome to Caliber Tech LLC, your trusted source for HPE products. As an approved HPE-authorized reseller, we offer a comprehensive range of cutting-edge solutions to meet your security and network needs.",
       "Ready to elevate your security infrastructure with HPE? Fill out the form below to request a quote, and one of our representatives will get back to you shortly.",
     ],
-    logo: "/hpe.jpg",
-    video: "/bgv.mp4",
+    logo: "/images/hpe.jpg",
+    video: "/videos/bgvv.mp4",
   },
   {
     name: "Logitech",
@@ -59,8 +59,8 @@ const PRODUCTS = [
       "Caliber Tech LLC has partnered with Logitech to bring you their innovative and high-quality products. From advanced peripherals to state-of-the-art technology solutions, our collaboration with Logitech ensures you receive the best in performance and reliability. Explore our range of Logitech products and experience unparalleled productivity and connectivity.",
       "Ready to elevate your infrastructure with Logitech? Fill out the form below to request a quote, and one of our representatives will get back to you shortly.",
     ],
-    logo: "/logitech.jpg",
-    video: "/bgvv.mp4",
+    logo: "/images/logitech.jpg",
+    video: "/videos/bgvv.mp4",
   },
   {
     name: "CrowdStrike",
@@ -70,8 +70,8 @@ const PRODUCTS = [
       "Whether you need endpoint security, threat intelligence, or cloud security, we are here to help you leverage CrowdStrike's cutting-edge technologies to protect your organization's data and infrastructure.",
       "Contact us today to learn more about how we can enhance your cybersecurity posture with CrowdStrike!",
     ],
-    logo: "/strick.jpg",
-    video: "/bgv.mp4",
+    logo: "/images/strick.jpg",
+    video: "/videos/bgvv.mp4",
   },
 ];
 
@@ -135,7 +135,7 @@ export default function ProductsPage() {
                       </div>
                       <Link
                         href="/request-for-quote"
-                        className="btn-primary mt-6 inline-flex w-fit px-6 py-2.5"
+                        className="btn-primary mt-6 w-fit"
                       >
                         Request for Quote
                       </Link>

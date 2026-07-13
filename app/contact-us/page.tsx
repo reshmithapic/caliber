@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import AnimatedText from "@/components/AnimatedText";
+import AnimatedText from "@/components/ui/AnimatedText";
 import FaqAccordion from "@/components/FaqAccordion";
-import Reveal from "@/components/Reveal";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Contact Us | Caliber Tech LLC",
@@ -25,16 +25,6 @@ const FAQS = [
     question: "How can I apply for open positions?",
     answer:
       "Visit our Careers page, or use the \"More\" menu in the navigation to open our current job board, to view and apply for open roles.",
-  },
-  {
-    question: "What are your business hours?",
-    answer:
-      "We're available Monday - Friday, 9am - 5pm. We're closed Saturday and Sunday.",
-  },
-  {
-    question: "Where is Caliber Tech LLC located?",
-    answer:
-      "Our office is at 6595 Roswell Road Suite G2201, Atlanta, GA 30328, United States.",
   },
   {
     question: "Are you an equal opportunity employer?",
@@ -62,7 +52,7 @@ export default function ContactUsPage() {
             <Link href="/request-for-quote" className="btn-primary">
               Request a Quote
             </Link>
-            <Link href="/services" className="btn-outline">
+            <Link href="/services" className="btn-outline text-black hover:bg-white">
               View Services
             </Link>
           </div>

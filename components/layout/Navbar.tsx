@@ -24,6 +24,13 @@ export default function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  function handleNavClick(e: React.MouseEvent, href: string) {
+    if (isActive(href)) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
@@ -39,10 +46,10 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-brand-border bg-white/85 px-5 py-3 shadow-lg backdrop-blur-xl">
         <Link
           href="/"
-          className="group flex items-center gap-2"
+          className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary font-mono text-lg font-bold text-white shadow-md shadow-brand-primary/40 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary font-mono text-lg font-bold text-white shadow-md shadow-brand-primary/40">
             C
           </span>
           <span className="text-lg font-bold tracking-tight text-brand-ink">
@@ -51,7 +58,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
             return (
@@ -59,14 +66,15 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`group relative text-sm font-semibold transition-colors ${
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={`relative text-sm font-semibold transition-colors ${
                   active ? "text-brand-primary" : "text-brand-ink/70 hover:text-brand-primary"
                 }`}
               >
                 {link.label}
                 <span
                   className={`absolute -bottom-1 left-0 h-0.5 w-full origin-left rounded-full bg-brand-primary transition-transform duration-300 ${
-                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    active ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
               </Link>
@@ -119,14 +127,14 @@ export default function Navbar() {
 
         <Link
           href="/request-for-quote"
-          className="btn-primary hidden px-5 py-2 lg:inline-flex"
+          className="btn-primary hidden xl:inline-flex"
         >
           Request a Quote
         </Link>
 
         <button
           type="button"
-          className="text-brand-ink transition-transform duration-200 active:scale-90 lg:hidden"
+          className="text-brand-ink transition-transform duration-200 active:scale-90 xl:hidden"
           aria-label="Toggle navigation menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -141,8 +149,8 @@ export default function Navbar() {
       </nav>
 
       <div
-        className={`mx-auto mt-2 max-w-7xl overflow-hidden rounded-3xl border border-brand-border bg-white/95 shadow-lg backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        className={`mx-auto mt-2 max-w-7xl overflow-hidden rounded-3xl border border-brand-border bg-white/95 shadow-lg backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out xl:hidden ${
+          open ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <div className="flex flex-col gap-1 px-6 py-4">
@@ -158,7 +166,10 @@ export default function Navbar() {
                     ? "bg-brand-surface text-brand-primary"
                     : "text-brand-ink/70 hover:bg-brand-surface hover:text-brand-primary"
                 }`}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, link.href);
+                  setOpen(false);
+                }}
               >
                 {link.label}
               </Link>

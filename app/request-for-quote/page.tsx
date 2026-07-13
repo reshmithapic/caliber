@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import AnimatedText from "@/components/AnimatedText";
+import AnimatedText from "@/components/ui/AnimatedText";
 import QuoteForm from "@/components/QuoteForm";
-import Reveal from "@/components/Reveal";
+import Reveal from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Request for Quote | Caliber Tech LLC",

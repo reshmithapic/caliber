@@ -1,18 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import AnimatedText from "@/components/AnimatedText";
-import Counter from "@/components/Counter";
-import Marquee from "@/components/Marquee";
-import Reveal from "@/components/Reveal";
+import AnimatedText from "@/components/ui/AnimatedText";
+import Counter from "@/components/ui/Counter";
+import Marquee from "@/components/ui/Marquee";
+import Reveal from "@/components/ui/Reveal";
 import {
   BriefcaseIcon,
   CheckIcon,
   SearchIcon,
   StarIcon,
   UsersIcon,
-} from "@/components/icons";
+} from "@/components/ui/icons";
 
-const PARTNERS = ["/tex.jpg", "/our2.jpg", "/our3.jpg", "/our4.jpg", "/our5.jpg"];
+const PARTNERS = [
+  "/images/tex.jpg",
+  "/images/our2.jpg",
+  "/images/our3.jpg",
+  "/images/our4.jpg",
+  "/images/our5.jpg",
+];
 
 const TICKER_ITEMS = [
   "Managed IT Services",
@@ -48,33 +54,17 @@ const SERVICES = [
   {
     title: "DevOps & Cloud Engineering",
     body: "Consultants who design, automate, and scale cloud infrastructure so your delivery pipeline keeps pace with your business.",
-    image: "/dev.avif",
+    image: "/images/dev.avif",
   },
   {
     title: "Java / Full Stack & Data Science",
     body: "Full stack and data-driven engineering talent who build and ship the applications and insights that move your roadmap forward.",
-    image: "/javaa.png",
+    image: "/images/javaa.png",
   },
   {
     title: "Cyber Security & Networking",
     body: "Security and networking specialists who protect your infrastructure and keep your organization resilient.",
-    image: "/Cyber.png",
-  },
-  {
-    title: "Contract & Contract-to-Hire Staffing",
-    body: "Flexible short- and long-term IT talent, with the option to convert your top performers to full-time.",
-    image: "/contract-staffing.jpg",
-  },
-  {
-    title: "Direct Hire & Permanent Placement",
-    body: "Full-time placements connecting your business with high-quality, thoroughly vetted IT professionals.",
-    image: "/dir2.jpg",
-    imagePosition: "translate-y-4",
-  },
-  {
-    title: "Executive Search",
-    body: "Specialized recruiting for senior-level and leadership IT roles that shape your organization's technology direction.",
-    image: "/exe.jpg",
+    image: "/images/Cyber.png",
   },
 ];
 
@@ -105,7 +95,7 @@ export default function Home() {
       <section className="relative flex min-h-screen flex-col overflow-hidden">
         <div className="absolute inset-0 -z-10">
             <Image
-            src="/bgd.jpeg"
+            src="/images/bgd.jpeg"
             alt="Caliber Tech LLC team collaborating in the office"
             fill
             priority
@@ -125,7 +115,7 @@ export default function Home() {
               <Link href="/request-for-quote" className="btn-primary">
                 Schedule Now
               </Link>
-              <Link href="/services" className="btn-outline">
+              <Link href="/services" className="btn-outline text-black hover:bg-white">
                 Explore Services
               </Link>
             </div>
@@ -134,7 +124,7 @@ export default function Home() {
         </div>
 
         <div className="relative border-t border-white/40 bg-white/40 py-4 backdrop-blur-md">
-          <Marquee duration={26}>
+          <Marquee duration={26} pauseOnHover={false}>
             {TICKER_ITEMS.map((item) => (
               <span
                 key={item}
@@ -172,7 +162,7 @@ export default function Home() {
               </div>
               <div className="overflow-hidden rounded-2xl border border-brand-border shadow-md">
                 <video
-                  src="/1.mp4"
+                  src="/videos/1.mp4"
                   autoPlay
                   muted
                   loop
@@ -188,9 +178,9 @@ export default function Home() {
       <section className="section-wash-b">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="eyebrow">By The Numbers</span>
+            <span className="eyebrow">Our Track Record</span>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl">
-              Trusted staffing results backed by real numbers
+              A Staffing Partner Businesses Rely On
             </h2>
             <p className="mt-4 text-brand-ink/70">
               We help companies hire faster and candidates find better career
@@ -218,7 +208,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
           <Reveal className="glass-card relative overflow-hidden p-10 lg:p-12">
             <video
-              src="/bgvv.mp4"
+              src="/videos/bgvv.mp4"
               autoPlay
               muted
               loop
@@ -256,7 +246,7 @@ export default function Home() {
 
               <div className="relative mx-auto h-64 w-64 shrink-0">
                 <Image
-                  src="/pro2.jpg"
+                  src="/images/pro2.jpg"
                   alt="Caliber Tech LLC connecting employers and candidates"
                   fill
                   sizes="256px"
@@ -339,7 +329,7 @@ export default function Home() {
           </div>
 
           <div className="mt-12 text-center">
-            <Link href="/services" className="btn-outline">
+            <Link href="/services" className="btn-outline text-black hover:bg-white">
               View All Services
             </Link>
           </div>

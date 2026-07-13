@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { COUNTRY_CODES } from "@/lib/countryCodes";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^[+]?[\d\s()-]{7,}$/;
 
 type FieldErrors = {
   name?: string;
@@ -17,6 +17,18 @@ const inputClass =
 export default function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [countryIndex, setCountryIndex] = useState(0);
+  const country = COUNTRY_CODES[countryIndex];
+
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+      setErrors({});
+      setCountryIndex(0);
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, [submitted]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,6 +36,7 @@ export default function QuoteForm() {
     const name = String(form.get("name") || "").trim();
     const email = String(form.get("email") || "").trim();
     const phone = String(form.get("phone") || "").trim();
+    const digits = phone.replace(/\D/g, "");
 
     const nextErrors: FieldErrors = {};
     if (!name) {
@@ -34,8 +47,13 @@ export default function QuoteForm() {
     } else if (!EMAIL_PATTERN.test(email)) {
       nextErrors.email = "Please enter a valid email address.";
     }
-    if (phone && !PHONE_PATTERN.test(phone)) {
-      nextErrors.phone = "Please enter a valid phone number.";
+    if (phone) {
+      if (digits.length < country.minDigits || digits.length > country.maxDigits) {
+        nextErrors.phone =
+          country.minDigits === country.maxDigits
+            ? `Enter a valid ${country.dial} number (${country.minDigits} digits).`
+            : `Enter a valid ${country.dial} number (${country.minDigits}-${country.maxDigits} digits).`;
+      }
     }
 
     setErrors(nextErrors);
@@ -111,18 +129,32 @@ export default function QuoteForm() {
         <label htmlFor="phone" className="text-sm font-bold text-brand-ink">
           Phone
         </label>
-        <input
-          id="phone"
-          name="phone"
-          type="tel"
-          placeholder="(555) 123-4567"
-          aria-invalid={Boolean(errors.phone)}
-          className={`${inputClass} ${
-            errors.phone
-              ? "border-red-400 focus:border-red-500"
-              : "border-brand-border focus:border-brand-primary"
-          }`}
-        />
+        <div className="mt-2 flex gap-2">
+          <select
+            aria-label="Country code"
+            value={countryIndex}
+            onChange={(e) => setCountryIndex(Number(e.target.value))}
+            className="w-28 rounded-xl border-2 border-brand-border bg-white px-2 py-2.5 text-sm text-brand-ink shadow-sm outline-none transition-all duration-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/30"
+          >
+            {COUNTRY_CODES.map((c, i) => (
+              <option key={`${c.iso}-${c.dial}`} value={i}>
+                {c.flag} {c.dial}
+              </option>
+            ))}
+          </select>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="555 123 4567"
+            aria-invalid={Boolean(errors.phone)}
+            className={`${inputClass} mt-0 flex-1 ${
+              errors.phone
+                ? "border-red-400 focus:border-red-500"
+                : "border-brand-border focus:border-brand-primary"
+            }`}
+          />
+        </div>
         {errors.phone && (
           <p className="mt-1.5 text-xs font-semibold text-red-600">{errors.phone}</p>
         )}

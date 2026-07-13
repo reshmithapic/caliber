@@ -13,8 +13,8 @@ export default function Footer() {
     <footer className="border-t border-white/40 bg-white/30 text-brand-ink backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 lg:grid-cols-4 lg:px-8">
         <div>
-          <div className="group flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary font-mono text-lg font-bold text-white shadow-md shadow-brand-primary/40 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+          <div className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary font-mono text-lg font-bold text-white shadow-md shadow-brand-primary/40">
               C
             </span>
             <span className="text-lg font-bold tracking-tight text-brand-ink">
